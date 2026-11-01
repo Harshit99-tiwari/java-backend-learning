@@ -27,5 +27,17 @@ public class JobRestController {
      public void addJob(@RequestBody JobPost jobpost){
         service.addJob(jobpost);
      }
+     @PutMapping("/jobPost")
+     public JobPost updateJob(@RequestBody JobPost jobpost){
+        service.updateJob(jobpost);
+        return service.getJob(jobpost.getPostId());
+     }
+     @DeleteMapping("jobPost/{jobpostid}")
+     public String deleteJob(@PathVariable int jobpostid){
+        service.deleteJob(jobpostid);
+        return "deleted";
+     }
+
+
 
 }

@@ -54,4 +54,23 @@ public class JobRepo {
         }
         return null;
     }
+
+    public void updateJob(JobPost jobpost) {
+        for(JobPost jobpost1:jobs){
+            if(jobpost.getPostId()==jobpost1.getPostId()){
+                jobpost1.setPostProfile(jobpost.getPostProfile());
+                jobpost1.setPostDesc(jobpost.getPostDesc());
+                jobpost1.setPostExperience(jobpost.getPostExperience());
+                jobpost1.setPostTechStack(jobpost.getPostTechStack());
+            }
+        }
+    }
+
+    public void deleteJob(int jobpostid) {
+        for(JobPost jobpost:jobs){
+            if(jobpost.getPostId()==jobpostid){
+                jobs.remove(jobpost);
+            }
+        }
+    }
 }

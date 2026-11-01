@@ -21,5 +21,12 @@ public class JobService {
     public JobPost getJob(int jobpostid) {
         return repo.getJob(jobpostid);
     }
+    public void updateJob(JobPost jobpost){
+        repo.updateJob(jobpost);
+    }
+
+    public void deleteJob(int jobpostid) {
+        repo.deleteJob(jobpostid);
+    }
 }
 
