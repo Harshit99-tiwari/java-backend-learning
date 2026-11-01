@@ -14,7 +14,7 @@ public class JobRestController {
     @Autowired
     private JobService service;
 
-    @GetMapping("/jobPosts")
+    @GetMapping(path="/jobPosts",produces = {"applicaton/json"})
      public List<JobPost> getAllJobs(){
          return service.getallJob();
      }
@@ -23,7 +23,7 @@ public class JobRestController {
      public JobPost getJob(@PathVariable int jobpostid) {
         return service.getJob(jobpostid);
      }
-     @PostMapping("/jobPost")
+     @PostMapping(value = "/jobPost",consumes = {"applicaton/json"})
      public void addJob(@RequestBody JobPost jobpost){
         service.addJob(jobpost);
      }
