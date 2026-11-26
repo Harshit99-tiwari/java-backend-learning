@@ -5,6 +5,8 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ApplicationContext;
 
+import java.util.Optional;
+
 @SpringBootApplication
 public class SpringDataJpaApplication {
 
@@ -15,23 +17,25 @@ public class SpringDataJpaApplication {
 		StudentRepo repo = context.getBean(StudentRepo.class);
 
 		Student s1 = context.getBean(Student.class);
-		Student s2 = context.getBean(Student.class);
-		Student s3 = context.getBean(Student.class);
 
-		s1.setName("Harshhhhh");
-		s1.setRollNo(136);
-		s1.setMarks(29);
+		s1.setName("kratika");
+		s1.setRollNo(137);
+		s1.setMarks(28);
 
-		s2.setName("Harshit");
-		s2.setRollNo(130);
-		s2.setMarks(19);
+//		repo.save(s1);
+//		repo.save(s3);
+       System.out.println(repo.findAll());
+       System.out.println(repo.findById(129));
+       System.out.println(repo);
 
-		s3.setName("Harshu");
-		s3.setRollNo(131);
-		s3.setMarks(18);
+		System.out.println(repo.findByName("Harshit"));
+		System.out.println(repo.findByMarks(28));
+		System.out.println(repo.findByMarksGreaterThan(29));
 
-		repo.save(s2);
-		repo.save(s3);
+//        Optional<Student> s = repo.findById(104);
+//        System.out.println(s.orElse(new Student()));
+
+
 	}
 
 }
