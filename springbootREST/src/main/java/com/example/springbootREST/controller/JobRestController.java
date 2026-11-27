@@ -14,7 +14,12 @@ public class JobRestController {
     @Autowired
     private JobService service;
 
-    @GetMapping(path="/jobPosts",produces = {"applicaton/json"})
+    @GetMapping("jobPost/keyword/{keyword}")
+    public List<JobPost> searchBykeyword(@PathVariable("keyword") String keyword){
+        return service.search(keyword);
+    }
+
+    @GetMapping(path="/jobPosts")
      public List<JobPost> getAllJobs(){
          return service.getallJob();
      }
@@ -23,7 +28,7 @@ public class JobRestController {
      public JobPost getJob(@PathVariable int jobpostid) {
         return service.getJob(jobpostid);
      }
-     @PostMapping(value = "/jobPost",consumes = {"applicaton/json"})
+     @PostMapping(value = "/jobPost")
      public void addJob(@RequestBody JobPost jobpost){
         service.addJob(jobpost);
      }
@@ -36,6 +41,11 @@ public class JobRestController {
      public String deleteJob(@PathVariable int jobpostid){
         service.deleteJob(jobpostid);
         return "deleted";
+     }
+     @GetMapping("load")
+     public String loadData(){
+        service.load();
+        return "success";
      }
 
 

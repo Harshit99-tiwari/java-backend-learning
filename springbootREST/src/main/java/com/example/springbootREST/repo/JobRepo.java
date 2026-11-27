@@ -1,6 +1,7 @@
 package com.example.springbootREST.repo;
 
 import com.example.springbootREST.model.JobPost;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
@@ -8,10 +9,13 @@ import java.util.Arrays;
 import java.util.List;
 
 @Repository
-public class JobRepo {
-
-
-    // ArrayList to store JobPost objects
+public interface  JobRepo extends JpaRepository<JobPost,Integer> {
+    List<JobPost> findByPostProfileContainingIgnoreCaseOrPostDescContainingIgnoreCase(
+            String postProfile, String postDesc
+    );
+}
+/*
+ // ArrayList to store JobPost objects
     List<JobPost> jobs = new ArrayList<>(Arrays.asList(
 
             new JobPost(1, "Java Developer", "Must have good experience in core Java and advanced Java", 2,
@@ -73,4 +77,4 @@ public class JobRepo {
             }
         }
     }
-}
+ */
